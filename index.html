@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Registrasi Siswa Baru - Sekolah SMK 58 Jakartra</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0; padding: 0;
+    background-color: #f4f4f4;
+  }
+  header, nav, main {
+    max-width: 900px;
+    margin: auto;
+    padding: 10px;
+    background: white;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  }
+  header {
+    background: #007bff;
+    color: white;
+    padding: 20px;
+  }
+  nav {
+    margin-bottom: 20px;
+  }
+  nav button {
+    background: #007bff;
+    color: white;
+    border: none;
+    margin-right: 10px;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 3px;
+  }
+  nav button.active {
+    background: #0056b3;
+  }
+  section {
+    display: none;
+  }
+  section.active {
+    display: block;
+  }
+  h2 {
+    color: #007bff;
+  }
+  label {
+    display: block;
+    margin-top: 10px;
+  }
+  input[type="text"], select, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 3px;
+    box-sizing: border-box;
+  }
+  input[type="radio"] {
+    margin-left: 0; margin-right: 5px;
+  }
+  button.save, button.edit, button.delete {
+    padding: 6px 10px;
+    margin: 5px;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+  }
+  button.save {
+    background-color: #28a745;
+    color: white;
+  }
+  button.edit {
+    background-color: #ffc107;
+    color: black;
+  }
+  button.delete {
+    background-color: #dc3545;
+    color: white;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+  table, th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+  }
+  th {
+    background-color: #007bff;
+    color: white;
+  }
+  #searchBar {
+    margin-top: 10px;
+    padding: 8px;
+    width: 50%;
+  }
+  .message {
+    color: green;
+    margin-top: 10px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Sekolah SMK 58 Jakarta - Pendaftaran Siswa Baru</h1>
+</header>
+
+<nav>
+  <button id="btnLanding" class="active">Landing Page</button>
+  <button id="btnRegister">Registrasi</button>
+  <button id="btnData">Data Siswa</button>
+</nav>
+
+<main>
+  <section id="landingPage" class="active">
+    <h2>Selamat Datang di Sekolah SMK 58 Jakarta</h2>
+    <p>Sekolah SMK 58 Jakarta menyediakan berbagai jurusan unggulan untuk masa depan gemilang.</p>
+    <h3>Jurusan</h3>
+    <ul>
+      <li>Administrasi Perkantoran</li>
+      <li>Akuntansi</li>
+      <li>Pemasaran</li>
+    </ul>
+    <h3>Galeri Foto</h3>
+    <img src="" alt="Foto Sekolah" />
+    <h3>Video Profil Sekolah</h3>
+    <video width="350" controls>
+      <!-- <source src="" type="video/mp4" /> -->
+      <!-- Tambahkan URL video profil sekolah di bawah ini jika tersedia -->
+      <!-- Contoh: <source src="profil-sekolah.mp4" type="video/mp4" /> -->
+    </video>
+  </section>
+
+  <section id="registerPage">
+    <h2>Form Registrasi Siswa Baru</h2>
+    <form id="registrationForm">
+      <label for="noReg">No. Registrasi</label>
+      <input type="text" id="noReg" name="noReg" required />
+
+      <label for="nama">Nama Lengkap</label>
+      <input type="text" id="nama" name="nama" required />
+
+      <label>Jenis Kelamin</label>
+      <label><input type="radio" name="jk" value="L" required /> Laki-laki</label>
+      <label><input type="radio" name="jk" value="P" /> Perempuan</label>
+
+      <label for="alamat">Alamat</label>
+      <textarea id="alamat" name="alamat" rows="3" required></textarea>
+
+      <label for="agama">Agama</label>
+      <select id="agama" name="agama" required>
+        <option value="">-- Pilih Agama --</option>
+        <option>Islam</option>
+        <option>Kristen</option>
+        <option>Katolik</option>
+        <option>Hindu</option>
+        <option>Budha</option>
+        <option>Kepercayaan Lain</option>
+      </select>
+
+      <label for="asalSekolah">Asal Sekolah</label>
+      <input type="text" id="asalSekolah" name="asalSekolah" required />
+
+      <label for="jurusan">Jurusan</label>
+      <select id="jurusan" name="jurusan" required>
+        <option value="">-- Pilih Jurusan --</option>
+        <option>Administrasi Perkantoran</option>
+        <option>Akuntansi</option>
+        <option>Pemasarans</option>
+      </select>
+
+      <button type="submit" class="save">Simpan</button>
+    </form>
+    <div id="message" class="message"></div>
+  </section>
+  
+  <section id="dataPage">
+    <h2>Data Siswa Terdaftar</h2>
+    <input type="text" id="searchBar" placeholder="Cari berdasarkan nama atau asal sekolah..." />
+    <table id="dataTable">
+      <thead>
+        <tr>
+          <th>NoReg</th>
+          <th>Nama</th>
+          <th>JK</th>
+          <th>Alamat</th>
+          <th>Agama</th>
+          <th>Asal Sekolah</th>
+          <th>Jurusan</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+      </tbody>
+    </table>
+    <button id="btnPrintPDF" class="save">Cetak PDF</button>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  const btnLanding = document.getElementById('btnLanding');
+  const btnRegister = document.getElementById('btnRegister');
+  const btnData = document.getElementById('btnData');
+
+  const landingPage = document.getElementById('landingPage');
+  const registerPage = document.getElementById('registerPage');
+  const dataPage = document.getElementById('dataPage');
+
+  const message = document.getElementById('message');
+  const form = document.getElementById('registrationForm');
+  const dataTableBody = document.querySelector('#dataTable tbody');
+  const searchBar = document.getElementById('searchBar');
+  const btnPrintPDF = document.getElementById('btnPrintPDF');
+
+  let dataSiswa = JSON.parse(localStorage.getItem('dataSiswa')) || [];
+
+  function switchPage(page) {
+    [landingPage, registerPage, dataPage].forEach(p => p.classList.remove('active'));
+    [btnLanding, btnRegister, btnData].forEach(btn => btn.classList.remove('active'));
+
+    switch(page) {
+      case 'landing':
+        landingPage.classList.add('active');
+        btnLanding.classList.add('active');
+        break;
+      case 'register':
+        registerPage.classList.add('active');
+        btnRegister.classList.add('active');
+        break;
+      case 'data':
+        dataPage.classList.add('active');
+        btnData.classList.add('active');
+        renderTable(dataSiswa);
+        break;
+    }
+    message.textContent = '';
+  }
+
+  btnLanding.addEventListener('click', () => switchPage('landing'));
+  btnRegister.addEventListener('click', () => switchPage('register'));
+  btnData.addEventListener('click', () => switchPage('data'));
+
+  let editIndex = null;
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(form);
+    const newData = {
+      noReg: formData.get('noReg').trim(),
+      nama: formData.get('nama').trim(),
+      jk: formData.get('jk'),
+      alamat: formData.get('alamat').trim(),
+      agama: formData.get('agama'),
+      asalSekolah: formData.get('asalSekolah').trim(),
+      jurusan: formData.get('jurusan')
+    };
+
+    if (editIndex === null) {
+      if (dataSiswa.some(ds => ds.noReg === newData.noReg)) {
+        alert('No Registrasi sudah digunakan!');
+        return;
+      }
+      dataSiswa.push(newData);
+      message.textContent = "Selamat, Registrasi Berhasil";
+    } else {
+      if (dataSiswa.some((ds, idx) => ds.noReg === newData.noReg && idx !== editIndex)){
+        alert('No Registrasi sudah digunakan!');
+        return;
+      }
+      dataSiswa[editIndex] = newData;
+      message.textContent = "Data berhasil diubah!";
+      editIndex = null;
+      form.querySelector('button[type=submit]').textContent = 'Simpan';
+    }
+
+    localStorage.setItem('dataSiswa', JSON.stringify(dataSiswa));
+    form.reset();
+    switchPage('data');
+  });
+
+  function renderTable(data) {
+    dataTableBody.innerHTML = '';
+    data.forEach((item, index) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${item.noReg}</td>
+        <td>${item.nama}</td>
+        <td>${item.jk}</td>
+        <td>${item.alamat}</td>
+        <td>${item.agama}</td>
+        <td>${item.asalSekolah}</td>
+        <td>${item.jurusan}</td>
+        <td>
+          <button class="edit" data-index="${index}">Edit</button>
+          <button class="delete" data-index="${index}">Hapus</button>
+        </td>`;
+      dataTableBody.appendChild(tr);
+    });
+  }
+
+  dataTableBody.addEventListener('click', function(e) {
+    if (e.target.classList.contains('edit')) {
+      const index = e.target.getAttribute('data-index');
+      loadEditData(index);
+    } else if (e.target.classList.contains('delete')) {
+      const index = e.target.getAttribute('data-index');
+      hapusData(index);
+    }
+  });
+
+  function loadEditData(index) {
+    const data = dataSiswa[index];
+    editIndex = Number(index);
+    form.noReg.value = data.noReg;
+    form.nama.value = data.nama;
+    form.jk.value = data.jk;
+    form.alamat.value = data.alamat;
+    form.agama.value = data.agama;
+    form.asalSekolah.value = data.asalSekolah;
+    form.jurusan.value = data.jurusan;
+
+    switchPage('register');
+    form.querySelector('button[type=submit]').textContent = 'Update';
+    message.textContent = '';
+  }
+
+  function hapusData(index) {
+    if(confirm('Apakah yakin data akan dihapus?')) {
+      dataSiswa.splice(index, 1);
+      localStorage.setItem('dataSiswa', JSON.stringify(dataSiswa));
+      alert('Data sudah dihapus');
+      renderTable(dataSiswa);
+    }
+  }
+
+  searchBar.addEventListener('input', function() {
+    const keyword = this.value.toLowerCase();
+    const filtered = dataSiswa.filter(item => 
+      item.nama.toLowerCase().includes(keyword) ||
+      item.asalSekolah.toLowerCase().includes(keyword)
+    );
+    renderTable(filtered);
+  });
+
+  btnPrintPDF.addEventListener('click', () => {
+    if(dataSiswa.length === 0) {
+      alert('Data kosong, tidak ada yang dicetak!');
+      return;
+    }
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    doc.setFontSize(18);
+    doc.text('Data Registrasi Siswa Sekolah SMK PGRI 16', 14, 22);
+    doc.setFontSize(11);
+    doc.setTextColor(100);
+
+    const columns = ["NoReg", "Nama", "JK", "Alamat", "Agama", "Asal Sekolah", "Jurusan"];
+    const rows = dataSiswa.map(d => [
+      d.noReg, d.nama, d.jk, d.alamat, d.agama, d.asalSekolah, d.jurusan
+    ]);
+
+    doc.autoTable({
+      startY: 30,
+      head: [columns],
+      body: rows,
+      styles: { fontSize: 8 },
+      margin: { left: 14, right: 14 }
+    });
+
+    doc.save('Data_Registrasi_Siswa.pdf');
+  });
+
+  if(dataSiswa.length > 0){
+    renderTable(dataSiswa);
+  }
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+</body>
+</html>
